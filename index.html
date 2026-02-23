@@ -3,62 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Витрина недвижимости — Telegram-бот для агентств</title>
+  <title>Domus — витрина недвижимости в Telegram</title>
   <meta
     name="description"
-    content="Витрина недвижимости в Telegram для риелторов и мини-агентств: тарифы Base/Pro/Max, managed или license, фиксированные цены на модули и понятный регламент поддержки."
+    content="Domus — витрина недвижимости в Telegram: тарифы Base/Pro/Max, модули, доп. услуги и поддержка."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Витрина недвижимости — Telegram-бот для агентств" />
+  <meta property="og:title" content="Domus — витрина недвижимости в Telegram" />
   <meta
     property="og:description"
-    content="Telegram-бот для витрины объектов с прозрачными тарифами, модулями и регламентом поддержки."
+    content="Каталог объектов с поиском и карточками + удобная панель администратора."
   />
   <meta property="og:locale" content="ru_RU" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #0b1220;
-      --surface: #111b2e;
-      --border: #1c2a46;
-      --primary: #4f8bff;
-      --success: #22c55e;
-      --text: #eaf0ff;
-      --text-muted: rgba(234, 240, 255, 0.72);
-      --container: 1120px;
+      --bg: #f7f8fb;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #0f172a;
+      --muted: #64748b;
+      --soft-primary: #eff6ff;
+      --success: #16a34a;
+      --container: 1160px;
       --radius: 18px;
-      --section-pad: 88px;
+      --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html,
-    body {
+    html, body {
       margin: 0;
       padding: 0;
       background: var(--bg);
       color: var(--text);
       font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-weight: 400;
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.55;
       scroll-behavior: smooth;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid rgba(37, 99, 235, 0.9); outline-offset: 2px; }
 
     .container {
       width: 100%;
@@ -67,95 +63,88 @@
       padding: 0 20px;
     }
 
-    .section {
-      padding: var(--section-pad) 0;
-    }
+    .section { padding: 78px 0; }
 
     .section-title {
-      margin: 0 0 14px;
-      font-family: "Manrope", "Inter", sans-serif;
-      font-size: clamp(28px, 3.2vw, 42px);
-      line-height: 1.2;
+      margin: 0 0 12px;
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 700;
+      line-height: 1.12;
       letter-spacing: -0.02em;
     }
 
     .section-subtitle {
-      margin: 0 0 32px;
+      margin: 0 0 24px;
       max-width: 760px;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
-    .text-limited {
-      max-width: 720px;
-    }
-
-    .sticky-nav {
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 18, 32, 0.88);
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
+    .topbar-inner {
+      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 72px;
-      gap: 20px;
+      gap: 16px;
     }
 
-    .logo {
-      font-family: "Manrope", "Inter", sans-serif;
-      font-size: 20px;
+    .brand {
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 22px;
       letter-spacing: -0.01em;
       white-space: nowrap;
     }
 
-    .nav-links {
+    .menu {
       display: flex;
-      align-items: center;
-      gap: 16px;
-      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 6px;
+      color: var(--muted);
       font-size: 14px;
     }
 
-    .nav-links a {
-      padding: 6px 8px;
+    .menu a {
+      padding: 6px 10px;
       border-radius: 8px;
-      transition: color 0.2s ease, background 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .nav-links a:hover {
+    .menu a:hover {
+      background: var(--soft-primary);
       color: var(--text);
-      background: rgba(79, 139, 255, 0.08);
-    }
-
-    .hero {
-      padding: 34px 0 10px;
     }
 
     .hero-box {
       border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(17, 27, 46, 0.96), rgba(17, 27, 46, 0.82));
-      border-radius: 28px;
-      padding: clamp(28px, 4.8vw, 56px);
+      border-radius: 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafdff 100%);
+      box-shadow: var(--shadow-md);
+      padding: clamp(24px, 4.2vw, 52px);
     }
 
-    .badge {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      border: 1px solid var(--border);
-      background: rgba(17, 27, 46, 0.65);
+      border: 1px solid #bfdbfe;
+      background: var(--soft-primary);
+      color: var(--primary);
       border-radius: 999px;
-      color: var(--text-muted);
-      padding: 8px 14px;
       font-size: 13px;
+      padding: 8px 12px;
     }
 
-    .dot {
+    .hero-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -163,72 +152,48 @@
     }
 
     h1 {
-      margin: 16px 0;
-      max-width: 920px;
-      font-family: "Manrope", "Inter", sans-serif;
+      margin: 14px 0 10px;
+      max-width: 940px;
+      font-family: "Space Grotesk", "Inter", sans-serif;
       font-size: clamp(34px, 5vw, 60px);
-      line-height: 1.06;
+      font-weight: 700;
+      line-height: 1.03;
       letter-spacing: -0.03em;
     }
 
-    .hero-lead {
+    .hero-subtitle {
       margin: 0;
-      color: var(--text-muted);
-      max-width: 760px;
-      font-size: clamp(16px, 2.2vw, 19px);
+      max-width: 820px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.8vw, 19px);
     }
 
-    .hero-bullets {
-      margin: 24px 0 0;
+    .hero-list {
+      margin: 16px 0 0;
       padding: 0;
       list-style: none;
+      max-width: 820px;
       display: grid;
-      gap: 10px;
-      max-width: 760px;
+      gap: 8px;
     }
 
-    .hero-bullets li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      color: var(--text-muted);
+    .hero-list li {
       margin: 0;
+      color: var(--muted);
+      display: flex;
+      gap: 8px;
     }
 
-    .hero-bullets li::before {
+    .hero-list li::before {
       content: "•";
       color: var(--success);
-      margin-top: -1px;
-    }
-
-    .hero-meta {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 26px;
-    }
-
-    .meta-item {
-      border: 1px solid var(--border);
-      background: rgba(12, 22, 39, 0.72);
-      border-radius: 14px;
-      padding: 12px 14px;
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    .meta-item strong {
-      display: block;
-      color: var(--text);
-      font-weight: 500;
-      margin-bottom: 2px;
     }
 
     .actions {
-      margin-top: 24px;
+      margin-top: 18px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn {
@@ -238,10 +203,10 @@
       border-radius: 12px;
       border: 1px solid transparent;
       padding: 12px 18px;
-      font-weight: 500;
       font-size: 15px;
-      transition: 0.2s ease;
+      font-weight: 500;
       cursor: pointer;
+      transition: 0.2s ease;
     }
 
     .btn-primary {
@@ -249,541 +214,672 @@
       color: #fff;
     }
 
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
 
     .btn-secondary {
+      background: var(--surface);
       border-color: var(--border);
       color: var(--text);
-      background: rgba(17, 27, 46, 0.5);
     }
 
     .btn-secondary:hover {
-      border-color: rgba(79, 139, 255, 0.55);
-      color: #fff;
+      background: var(--bg);
+      border-color: #cbd5e1;
       transform: translateY(-1px);
     }
 
-    .btn:active {
-      transform: translateY(0);
-    }
+    .btn:active { transform: translateY(0); }
 
-    :focus-visible {
-      outline: 2px solid rgba(79, 139, 255, 0.95);
-      outline-offset: 2px;
-    }
-
-    .grid {
-      display: grid;
-      gap: 16px;
-    }
-
-    .grid-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .grid-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .grid-4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+    .grid { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     .card {
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--surface);
-      padding: 20px;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: rgba(79, 139, 255, 0.45);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 26px rgba(6, 10, 22, 0.35);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
     }
 
     .card h3 {
-      margin: 0 0 10px;
-      font-size: 18px;
-      font-family: "Manrope", "Inter", sans-serif;
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: 20px;
+      font-weight: 600;
       letter-spacing: -0.01em;
     }
 
-    .card p {
-      margin: 0;
-      color: var(--text-muted);
-    }
+    .card p { margin: 0; color: var(--muted); }
 
-    .trust-strip {
-      margin-top: 24px;
-    }
-
-    .trust-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: var(--text-muted);
-      font-size: 14px;
-      background: rgba(17, 27, 46, 0.6);
-      text-align: center;
-    }
-
-    .phone-grid {
-      display: grid;
-      gap: 16px;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .phone-mock {
+    .pricing-shell {
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 10px;
-      background: linear-gradient(180deg, rgba(14, 22, 39, 1), rgba(11, 18, 32, 1));
-      box-shadow: inset 0 0 0 1px rgba(79, 139, 255, 0.12);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      padding: 22px;
     }
 
-    .phone-screen {
-      min-height: 240px;
-      border: 1px solid rgba(79, 139, 255, 0.35);
-      border-radius: 16px;
-      background: rgba(79, 139, 255, 0.07);
-      color: rgba(234, 240, 255, 0.72);
-      padding: 16px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      font-size: 14px;
-    }
-
-    .pricing-wrap {
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      background: linear-gradient(180deg, rgba(17, 27, 46, 1), rgba(17, 27, 46, 0.8));
-      padding: 24px;
-    }
-
-    .billing-switch {
+    .toggle {
       display: inline-flex;
+      gap: 4px;
       border: 1px solid var(--border);
       border-radius: 12px;
+      background: var(--bg);
       padding: 4px;
-      margin-bottom: 22px;
-      background: rgba(11, 18, 32, 0.52);
+      margin-bottom: 16px;
     }
 
-    .switch-btn {
+    .toggle-btn {
       border: 0;
-      background: transparent;
-      color: var(--text-muted);
       border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
       padding: 10px 14px;
       font-weight: 500;
       cursor: pointer;
-      transition: color 0.2s ease, background 0.2s ease;
+      transition: 0.2s ease;
     }
 
-    .switch-btn.active {
-      background: rgba(79, 139, 255, 0.16);
+    .toggle-btn.active {
+      background: var(--soft-primary);
       color: var(--text);
+      border: 1px solid #bfdbfe;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .plan {
       border: 1px solid var(--border);
       border-radius: 16px;
-      background: rgba(10, 19, 35, 0.75);
-      padding: 20px;
+      background: var(--surface);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
     }
 
     .plan-header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .price {
-      font-family: "Manrope", "Inter", sans-serif;
+      font-family: "Space Grotesk", "Inter", sans-serif;
       font-size: 34px;
+      font-weight: 700;
       line-height: 1;
+      color: var(--text);
       letter-spacing: -0.02em;
     }
 
-    .price-note {
-      color: var(--text-muted);
-      font-size: 14px;
-    }
+    .price-note { font-size: 13px; color: var(--muted); }
 
-    ul {
-      margin: 0;
-      padding-left: 18px;
-    }
+    .plan ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    .plan li { margin: 7px 0; }
 
-    li {
-      margin: 8px 0;
-      color: var(--text-muted);
-    }
-
-    .small {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
+    .plan-cta-wrap { margin-top: auto; padding-top: 10px; }
+    .plan .btn { width: 100%; }
 
     .table-wrap {
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow-x: auto;
       background: var(--surface);
     }
 
-    .compare-table,
-    .addons-table {
+    .compare-table {
       width: 100%;
       border-collapse: collapse;
     }
 
     .compare-table th,
-    .compare-table td,
-    .addons-table th,
-    .addons-table td {
+    .compare-table td {
       padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: top;
+      border-bottom: 1px solid var(--border);
     }
 
-    .compare-table th,
-    .addons-table th {
+    .compare-table th {
+      background: var(--bg);
       color: var(--text);
       font-weight: 500;
-      background: rgba(17, 27, 46, 0.9);
     }
 
-    .compare-table td,
-    .addons-table td {
-      color: var(--text-muted);
+    .compare-table td { color: var(--muted); }
+    .compare-table tr:last-child td { border-bottom: 0; }
+    .check { color: var(--success); font-weight: 500; }
+
+    .accordion {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
 
-    .compare-table tr:last-child td,
-    .addons-table tr:last-child td {
-      border-bottom: 0;
-    }
+    .accordion + .accordion { margin-top: 12px; }
 
-    .check {
-      color: var(--success);
+    .accordion-trigger {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
       font-weight: 500;
-    }
-
-    .lead-row td {
-      background: rgba(79, 139, 255, 0.07);
-    }
-
-    .group-card h3 {
-      margin-bottom: 8px;
-    }
-
-    .group-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 8px;
-    }
-
-    .group-list li {
+      text-align: left;
+      padding: 15px 16px;
+      cursor: pointer;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      margin: 0;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed rgba(28, 42, 70, 0.85);
+      transition: 0.2s ease;
     }
 
-    .group-list li:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
+    .accordion-trigger:hover { background: var(--bg); }
+
+    .accordion-trigger[aria-expanded="true"] {
+      background: var(--bg);
+      border-bottom-color: var(--border);
     }
 
-    .group-code {
+    .accordion-icon { color: var(--muted); transition: transform 0.2s ease; }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon { transform: rotate(180deg); }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .rows {
+      display: grid;
+      grid-template-columns: 1.5fr 1.6fr 0.7fr;
+      gap: 0;
+      padding: 8px 16px;
+    }
+
+    .rows-head { font-size: 13px; color: var(--muted); padding-bottom: 8px; }
+
+    .cell {
+      padding: 11px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cell-name {
       color: var(--text);
       font-weight: 500;
+      padding-right: 14px;
+    }
+
+    .cell-desc { padding-right: 14px; }
+
+    .cell-price {
+      color: var(--text);
+      font-weight: 500;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .cta-panel {
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: radial-gradient(circle at top left, var(--soft-primary), #ffffff 58%);
+      box-shadow: var(--shadow-md);
+      padding: clamp(22px, 4vw, 38px);
+    }
+
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .screen-tile {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff, #f9fbff);
+      min-height: 160px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slider {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+    }
+
+    .slider-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+    }
+
+    .slider-controls {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slider-nav { display: flex; gap: 10px; }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg);
+      border-color: #cbd5e1;
     }
 
     details {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
-      background: rgba(17, 27, 46, 0.6);
-    }
-
-    details + details {
-      margin-top: 10px;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    details p {
-      margin: 10px 0 0;
-      color: var(--text-muted);
-    }
-
-    .cta-panel {
-      border: 1px solid var(--border);
-      background: radial-gradient(circle at top left, rgba(79, 139, 255, 0.15), rgba(17, 27, 46, 0.93));
-      border-radius: 24px;
-      padding: clamp(24px, 4vw, 38px);
-    }
-
-    .contact-box {
-      border: 1px solid var(--border);
-      border-radius: 16px;
       background: var(--surface);
-      padding: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .contact-field {
-      margin-top: 12px;
-      border: 1px dashed rgba(79, 139, 255, 0.4);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text-muted);
-      font-size: 14px;
-      background: rgba(79, 139, 255, 0.05);
-    }
+    details + details { margin-top: 10px; }
+    summary { cursor: pointer; color: var(--text); font-weight: 500; }
+    details p { margin: 8px 0 0; color: var(--muted); }
 
     footer {
-      padding: 34px 0 46px;
       border-top: 1px solid var(--border);
-      color: var(--text-muted);
+      color: var(--muted);
+      padding: 34px 0 44px;
       font-size: 14px;
     }
 
     @media (max-width: 980px) {
-      :root {
-        --section-pad: 68px;
-      }
-
-      .nav-inner {
-        min-height: 64px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .grid-4,
+      .menu { display: none; }
+      .grid-6,
       .grid-3,
       .grid-2,
-      .phone-grid {
-        grid-template-columns: 1fr;
+      .plans,
+      .screen-grid { grid-template-columns: 1fr; }
+      .rows { grid-template-columns: 1fr; }
+      .rows-head { display: none; }
+      .cell { border-top: 0; padding: 6px 0; }
+      .cell-name {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
       }
-
-      .hero-meta {
-        grid-template-columns: 1fr;
-      }
+      .cell-price { text-align: left; margin-bottom: 8px; }
     }
 
     @media (max-width: 640px) {
-      :root {
-        --section-pad: 56px;
-      }
+      .section { padding: 56px 0; }
     }
   </style>
 </head>
 <body>
-  <nav class="sticky-nav" aria-label="Основная навигация">
-    <div class="container nav-inner">
-      <a class="logo" href="#top">Витрина недвижимости</a>
-      <div class="nav-links">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#hero">Domus</a>
+      <nav class="menu" aria-label="Разделы страницы">
+        <a href="#hero">Главная</a>
+        <a href="#audience">Для кого</a>
+        <a href="#benefits">Преимущества</a>
         <a href="#pricing">Тарифы</a>
-        <a href="#how">Как работает</a>
-        <a href="#addons">Доп. модули</a>
+        <a href="#services">Доп. услуги</a>
+        <a href="#modules">Модули</a>
+        <a href="#screens">Экраны</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
         <a href="#faq">FAQ</a>
-      </div>
-      <a class="btn btn-primary js-telegram-link" href="#contact" aria-label="Связаться в Telegram">Связаться</a>
-    </div>
-  </nav>
-
-  <header class="hero" id="top">
-    <div class="container">
-      <div class="hero-box">
-        <span class="badge"><span class="dot"></span> Telegram-бот для риелторов и мини-агентств</span>
-        <h1>Каталог недвижимости в Telegram с понятными тарифами и рабочим админ-контуром</h1>
-        <p class="hero-lead">
-          Формат запуска под ваш процесс: managed (ежемесячно) или license (разово, self-hosted).
-          Без лишних обещаний — только структура продукта, модули и регламент сопровождения.
-        </p>
-        <ul class="hero-bullets">
-          <li>Base / Pro / Max с фиксированными ценами в ₽.</li>
-          <li>Founding offer для первых 5 Managed-клиентов: +7 дней или 15% на 3 месяца.</li>
-          <li>Поддержка Managed: Пн–Пт, 12:00–18:00 MSK.</li>
-        </ul>
-        <div class="actions">
-          <a class="btn btn-primary js-telegram-link" href="#contact" aria-label="Связаться в Telegram">Связаться в Telegram</a>
-          <a class="btn btn-secondary" href="#pricing" aria-label="Перейти к тарифам">Смотреть тарифы</a>
-        </div>
-        <div class="hero-meta">
-          <div class="meta-item">
-            <strong>Оплата</strong>
-            СБП/карта РФ (чек самозанятого) + crypto.
-          </div>
-          <div class="meta-item">
-            <strong>Запуск по географии</strong>
-            Таиланд — месяц 1, затем другие страны.
-          </div>
-        </div>
-      </div>
-      <div class="grid grid-3 trust-strip">
-        <div class="trust-item">Прозрачные тарифы</div>
-        <div class="trust-item">Фиксированные цены на модули</div>
-        <div class="trust-item">Регламент поддержки</div>
-      </div>
+      </nav>
+      <a class="btn btn-primary" href="#cta">Обсудить</a>
     </div>
   </header>
 
   <main>
-    <section class="section">
+    <section class="section" id="hero">
+      <div class="container">
+        <div class="hero-box">
+          <span class="hero-badge"><span class="hero-dot"></span> Платформа для витрины в Telegram</span>
+          <h1>Domus — витрина недвижимости в Telegram, которая выглядит как сервис</h1>
+          <p class="hero-subtitle">Каталог объектов с поиском и карточками + удобная панель администратора. Чтобы клиенты быстрее выбирали, а у вас было меньше рутины.</p>
+          <ul class="hero-list">
+            <li>Фильтры, поиск, избранное и подборки — клиенту удобно смотреть</li>
+            <li>Админка: добавление и управление объектами без хаоса</li>
+            <li>Аренда под ключ или лицензия — выбираете формат работы</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="#pricing">Смотреть тарифы</a>
+            <button class="btn btn-secondary js-demo-btn" type="button">Посмотреть демо</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="audience">
+      <div class="container">
+        <h2 class="section-title">Кому подходит Domus</h2>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Одиночки</h3>
+            <p>Быстрый рабочий запуск без лишней инфраструктуры.</p>
+          </article>
+          <article class="card">
+            <h3>Агентства</h3>
+            <p>Единая витрина объектов и прозрачный процесс обновления.</p>
+          </article>
+          <article class="card">
+            <h3>Растущие команды</h3>
+            <p>Переход от базового сценария к расширенному через модули.</p>
+          </article>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary" href="#pricing">Тарифы</a>
+          <a class="btn btn-secondary" href="#modules">Модули</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
       <div class="container">
         <h2 class="section-title">Преимущества</h2>
-        <p class="section-subtitle text-limited">Практичная конфигурация для ведения объектов, заявок и коммуникации с клиентом внутри Telegram.</p>
-        <div class="grid grid-3">
+        <div class="grid grid-6">
           <article class="card">
-            <h3>Быстрый старт</h3>
-            <p>Готовая витрина и админ-функции без сборки системы с нуля.</p>
+            <h3>Демо</h3>
+            <p>Публичная демо-версия + тест доступа к админке по запросу.</p>
           </article>
           <article class="card">
-            <h3>Два режима владения</h3>
-            <p>Managed с включённым сопровождением или license под ваш self-hosted контур.</p>
+            <h3>Аренда под ключ</h3>
+            <p>Хостинг, обновления и поддержка включены. Старт — быстро.</p>
           </article>
           <article class="card">
-            <h3>Модульная доработка</h3>
-            <p>Расширение функционала фиксированными add-ons и пакетами поддержки.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title">Для кого</h2>
-        <p class="section-subtitle text-limited">Фокус на командах, которым нужна аккуратная витрина объектов и управляемые процессы в Telegram.</p>
-        <div class="grid grid-3">
-          <article class="card">
-            <h3>Риелторы</h3>
-            <p>Для ведения карточек объектов и обработки запросов от клиентов в одном канале.</p>
+            <h3>Лицензия</h3>
+            <p>Код у вас. Установка и доработки — по прайсу. Есть пакеты поддержки.</p>
           </article>
           <article class="card">
-            <h3>Мини-агентства</h3>
-            <p>Когда нужен единый формат каталога и контроля статусов по объектам.</p>
+            <h3>Витрина вместо хаоса</h3>
+            <p>Каталог, карточки, поиск и фильтры — клиенту проще выбрать объект.</p>
           </article>
           <article class="card">
-            <h3>Менеджеры с несколькими листингами</h3>
-            <p>Когда важно быстро переключаться между объектами, заявками и админ-операциями.</p>
+            <h3>Тарифы под задачу</h3>
+            <p>Base / Pro / Max: берёте нужный минимум и подключаете модули по мере роста.</p>
+          </article>
+          <article class="card">
+            <h3>Регламент поддержки</h3>
+            <p>Аренда: ПН–ПТ 12:00–18:00 МСК. Лицензия: базовая поддержка + пакеты.</p>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title">Экраны / моки</h2>
-        <p class="section-subtitle">Плейсхолдеры для дальнейшей замены на реальные скриншоты продукта.</p>
-        <div class="phone-grid">
-          <div class="phone-mock">
-            <div class="phone-screen">Каталог объектов<br />6 ценовых категорий</div>
-          </div>
-          <div class="phone-mock">
-            <div class="phone-screen">Карточка объекта<br />до 10 фото + описание</div>
-          </div>
-          <div class="phone-mock">
-            <div class="phone-screen">Админ-панель<br />CRUD, статусы, поиск</div>
-          </div>
+        <div class="actions">
+          <button class="btn btn-primary js-demo-btn" type="button">Получить демо</button>
         </div>
       </div>
     </section>
 
     <section class="section" id="pricing">
       <div class="container">
-        <h2 class="section-title">Тарифы: Base / Pro / Max</h2>
-        <p class="section-subtitle text-limited">Выберите модель оплаты: ежемесячная аренда (Managed) или разовая лицензия (License).</p>
-        <div class="pricing-wrap">
-          <div class="billing-switch" role="tablist" aria-label="Модель оплаты">
-            <button class="switch-btn active" data-mode="managed" role="tab" aria-selected="true">Аренда (Managed)</button>
-            <button class="switch-btn" data-mode="license" role="tab" aria-selected="false">Лицензия (one-time)</button>
+        <h2 class="section-title">Сколько стоит Domus</h2>
+        <p class="section-subtitle">Тарифы отличаются набором функций и модулей. Формат — аренда или лицензия.</p>
+        <div class="pricing-shell">
+          <div class="toggle" role="tablist" aria-label="Формат оплаты">
+            <button class="toggle-btn active" data-mode="rent" role="tab" aria-selected="true">Аренда</button>
+            <button class="toggle-btn" data-mode="license" role="tab" aria-selected="false">Лицензия</button>
           </div>
-          <div class="grid grid-3">
+          <div class="plans">
             <article class="plan">
               <div class="plan-header">
-                <h3>BASE</h3>
+                <h3>Base</h3>
                 <div>
                   <div class="price" data-plan="base">12 000 ₽</div>
                   <div class="price-note" data-note>в месяц</div>
                 </div>
               </div>
               <ul>
-                <li>Showcase</li>
-                <li>6 price categories buttons</li>
-                <li>Object card up to 10 photos + description</li>
-                <li>Write manager</li>
-                <li>Admin CRUD/statuses</li>
-                <li>User search</li>
+                <li>Витрина объектов</li>
+                <li>6 кнопок ценовых категорий</li>
+                <li>Карточка объекта до 10 фото + описание</li>
+                <li>Кнопка «написать менеджеру»</li>
+                <li>Админ: создание/редактирование, статусы</li>
+                <li>Поиск для пользователя</li>
               </ul>
+              <div class="plan-cta-wrap">
+                <a class="btn btn-secondary" href="#cta">Оформить Base</a>
+              </div>
             </article>
             <article class="plan">
               <div class="plan-header">
-                <h3>PRO</h3>
+                <h3>Pro</h3>
                 <div>
                   <div class="price" data-plan="pro">18 000 ₽</div>
                   <div class="price-note" data-note>в месяц</div>
                 </div>
               </div>
               <ul>
-                <li>Все возможности BASE</li>
-                <li>Favorites</li>
-                <li>Broadcasts</li>
-                <li>Optional forum/chat button</li>
+                <li>Всё из Base</li>
+                <li>Избранное</li>
+                <li>Рассылки</li>
+                <li>Опциональная кнопка «форум/чат»</li>
               </ul>
+              <div class="plan-cta-wrap">
+                <a class="btn btn-secondary" href="#cta">Оформить Pro</a>
+              </div>
             </article>
             <article class="plan">
               <div class="plan-header">
-                <h3>MAX</h3>
+                <h3>Max</h3>
                 <div>
                   <div class="price" data-plan="max">28 000 ₽</div>
                   <div class="price-note" data-note>в месяц</div>
                 </div>
               </div>
               <ul>
-                <li>Все возможности PRO</li>
-                <li>Cities</li>
-                <li>Roles/admin grant</li>
-                <li>Lead capture to manager DM + in-system</li>
-                <li>DB export</li>
-                <li>Stats + curated collections</li>
+                <li>Всё из Pro</li>
+                <li>Города</li>
+                <li>Роли и права</li>
+                <li>Заявки: менеджеру в личные + внутри системы</li>
+                <li>Экспорт базы</li>
+                <li>Статистика</li>
+                <li>Подборки</li>
               </ul>
+              <div class="plan-cta-wrap">
+                <a class="btn btn-secondary" href="#cta">Оформить Max</a>
+              </div>
             </article>
           </div>
-          <p class="small" style="margin-top: 16px;">
-            Founding offer (первые 5 Managed-клиентов только для публичного отзыва):
-            +7 дней бесплатно или 15% скидка на первые 3 месяца.
-          </p>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="services">
       <div class="container">
-        <h2 class="section-title">Сравнение Base / Pro / Max</h2>
-        <p class="section-subtitle">Функции по тарифам без скрытых пунктов.</p>
+        <h2 class="section-title">Доп. услуги</h2>
+
+        <div class="accordion">
+          <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="services-rent" id="services-rent-trigger">
+            <span>Доп. услуги для аренды</span>
+            <span class="accordion-icon">⌄</span>
+          </button>
+          <div class="accordion-content" id="services-rent" role="region" aria-labelledby="services-rent-trigger">
+            <div class="rows">
+              <div class="rows-head">Наименование</div>
+              <div class="rows-head">Описание</div>
+              <div class="rows-head" style="text-align: right;">Цена</div>
+
+              <div class="cell cell-name">Мониторинг/алерты «бот упал»</div>
+              <div class="cell cell-desc">Простая схема</div>
+              <div class="cell cell-price">6 000 ₽</div>
+
+              <div class="cell cell-name">Настройка бэкапов</div>
+              <div class="cell cell-desc">БД + регламент + проверка восстановления</div>
+              <div class="cell cell-price">8 000 ₽</div>
+
+              <div class="cell cell-name">Пакет «Визуальные правки Small»</div>
+              <div class="cell cell-desc">Тексты/эмодзи/кнопки/меню, до 2 часов</div>
+              <div class="cell cell-price">6 000 ₽</div>
+
+              <div class="cell cell-name">Пакет «Визуальные правки Medium»</div>
+              <div class="cell cell-desc">До 5 часов</div>
+              <div class="cell cell-price">15 000 ₽</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="services-license" id="services-license-trigger">
+            <span>Доп. услуги для лицензии</span>
+            <span class="accordion-icon">⌄</span>
+          </button>
+          <div class="accordion-content" id="services-license" role="region" aria-labelledby="services-license-trigger">
+            <div class="rows">
+              <div class="rows-head">Наименование</div>
+              <div class="rows-head">Описание</div>
+              <div class="rows-head" style="text-align: right;">Цена</div>
+
+              <div class="cell cell-name">Установка лицензии «под ключ»</div>
+              <div class="cell cell-desc">Бот + Postgres + окружение + запуск + базовая проверка</div>
+              <div class="cell cell-price">15 000 ₽</div>
+
+              <div class="cell cell-name">Перенос бота на новый сервер</div>
+              <div class="cell cell-desc">Миграция БД + перенос настроек + перезапуск</div>
+              <div class="cell cell-price">12 000 ₽</div>
+
+              <div class="cell cell-name">Настройка бэкапов</div>
+              <div class="cell cell-desc">БД + регламент + проверка восстановления</div>
+              <div class="cell cell-price">8 000 ₽</div>
+
+              <div class="cell cell-name">Мониторинг/алерты «бот упал»</div>
+              <div class="cell cell-desc">Простая схема</div>
+              <div class="cell cell-price">6 000 ₽</div>
+
+              <div class="cell cell-name">Пакет поддержки 2 часа</div>
+              <div class="cell cell-desc">Поддержка по задачам</div>
+              <div class="cell cell-price">7 000 ₽</div>
+
+              <div class="cell cell-name">Пакет поддержки 5 часов</div>
+              <div class="cell cell-desc">Поддержка по задачам</div>
+              <div class="cell cell-price">16 000 ₽</div>
+
+              <div class="cell cell-name">Пакет поддержки 10 часов</div>
+              <div class="cell cell-desc">Поддержка по задачам</div>
+              <div class="cell cell-price">30 000 ₽</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modules">
+      <div class="container">
+        <h2 class="section-title">Модули</h2>
+        <div class="accordion">
+          <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="modules-content" id="modules-trigger">
+            <span>Список модулей</span>
+            <span class="accordion-icon">⌄</span>
+          </button>
+          <div class="accordion-content" id="modules-content" role="region" aria-labelledby="modules-trigger">
+            <div class="rows">
+              <div class="rows-head">Наименование</div>
+              <div class="rows-head">Описание</div>
+              <div class="rows-head" style="text-align: right;">Цена</div>
+
+              <div class="cell cell-name">Картинки в меню/категориях/объявлениях (модуль)</div>
+              <div class="cell cell-desc">Модуль</div>
+              <div class="cell cell-price">12 000 ₽</div>
+
+              <div class="cell cell-name">Подборки (модуль)</div>
+              <div class="cell cell-desc">Создание подборок + добавление объектов + витрина подборок</div>
+              <div class="cell cell-price">15 000 ₽</div>
+
+              <div class="cell cell-name">Кнопка «Оставить заявку» (модуль)</div>
+              <div class="cell cell-desc">Уведомление менеджеру в личку + лог заявок</div>
+              <div class="cell cell-price">12 000 ₽</div>
+
+              <div class="cell cell-name">Вкладка «Услуги» (модуль)</div>
+              <div class="cell cell-desc">Страница услуг + кнопки/ссылки + шаблоны</div>
+              <div class="cell cell-price">10 000 ₽</div>
+
+              <div class="cell cell-name">Смена валюты (модуль)</div>
+              <div class="cell cell-desc">Переключатель + отображение цены в выбранной валюте</div>
+              <div class="cell cell-price">10 000 ₽</div>
+
+              <div class="cell cell-name">Комиссия в админке (модуль)</div>
+              <div class="cell cell-desc">Поле при создании/редактировании + отображение</div>
+              <div class="cell cell-price">12 000 ₽</div>
+
+              <div class="cell cell-name">Обязательная подписка на чат/канал (модуль)</div>
+              <div class="cell cell-desc">Мягкий/жёсткий режим</div>
+              <div class="cell cell-price">9 000 ₽</div>
+
+              <div class="cell cell-name">Поиск по ключевым словам (улучшенный, модуль)</div>
+              <div class="cell cell-desc">Ранжирование результатов + настройка полей поиска</div>
+              <div class="cell cell-price">18 000 ₽</div>
+
+              <div class="cell cell-name">Оптимизация фото</div>
+              <div class="cell cell-desc">Лимиты + сжатие + хранение через Telegram file_id, если ещё не внедрено</div>
+              <div class="cell cell-price">12 000 ₽</div>
+
+              <div class="cell cell-name">Русский/Английский (модуль локализации)</div>
+              <div class="cell cell-desc">Переключение в настройках + команды + все тексты бота</div>
+              <div class="cell cell-price">35 000 ₽</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cta">
+      <div class="container">
+        <div class="cta-panel">
+          <h2 class="section-title" style="margin-top: 0;">Готовы обсудить запуск?</h2>
+          <p class="section-subtitle">Покажем демо, подберём тариф и оценим модули под вашу задачу. Ответим коротко и по делу.</p>
+          <div class="actions" style="margin-top: 0;">
+            <a class="btn btn-primary js-manager-btn" href="https://t.me/ManagerNoble" target="_blank" rel="noopener">Написать менеджеру</a>
+            <button class="btn btn-secondary js-demo-btn" type="button">Посмотреть демо</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="container">
+        <h2 class="section-title">Сравнение тарифов</h2>
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Сравнение тарифов Base Pro Max">
+          <table class="compare-table" aria-label="Сравнение тарифов">
             <thead>
               <tr>
                 <th>Функция</th>
@@ -793,265 +889,243 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>Showcase</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-              <tr><td>6 price categories buttons</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-              <tr><td>Object card up to 10 photos + description</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-              <tr><td>Write manager</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-              <tr><td>Admin CRUD/statuses</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-              <tr><td>User search</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-              <tr><td>Favorites</td><td>—</td><td class="check">✓</td><td class="check">✓</td></tr>
-              <tr><td>Broadcasts</td><td>—</td><td class="check">✓</td><td class="check">✓</td></tr>
-              <tr><td>Optional forum/chat button</td><td>—</td><td class="check">✓</td><td class="check">✓</td></tr>
-              <tr><td>Cities</td><td>—</td><td>—</td><td class="check">✓</td></tr>
-              <tr><td>Roles/admin grant</td><td>—</td><td>—</td><td class="check">✓</td></tr>
-              <tr class="lead-row"><td>Lead capture to manager DM + in-system</td><td>—</td><td>—</td><td class="check">✓</td></tr>
-              <tr><td>DB export</td><td>—</td><td>—</td><td class="check">✓</td></tr>
-              <tr><td>Stats</td><td>—</td><td>—</td><td class="check">✓</td></tr>
-              <tr><td>Curated collections</td><td>—</td><td>—</td><td class="check">✓</td></tr>
+              <tr><td>Витрина объектов</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td>6 кнопок ценовых категорий</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td>Карточка объекта до 10 фото + описание</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td>Кнопка «написать менеджеру»</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td>Админ: создание/редактирование, статусы</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td>Поиск для пользователя</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td>Избранное</td><td>—</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td>Рассылки</td><td>—</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td>Кнопка «форум/чат»</td><td>—</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td>Города</td><td>—</td><td>—</td><td class="check">✓</td></tr>
+              <tr><td>Роли и права</td><td>—</td><td>—</td><td class="check">✓</td></tr>
+              <tr><td>Заявки: менеджеру в личные + внутри системы</td><td>—</td><td>—</td><td class="check">✓</td></tr>
+              <tr><td>Экспорт базы</td><td>—</td><td>—</td><td class="check">✓</td></tr>
+              <tr><td>Статистика</td><td>—</td><td>—</td><td class="check">✓</td></tr>
+              <tr><td>Подборки</td><td>—</td><td>—</td><td class="check">✓</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section class="section" id="how">
+    <section class="section" id="screens">
       <div class="container">
-        <h2 class="section-title">Как это работает</h2>
-        <div class="grid grid-2">
-          <article class="card">
-            <h3>1. Бриф и выбор тарифа</h3>
-            <p>Фиксируем модель (Managed или License), набор функций и модули под ваш процесс.</p>
-          </article>
-          <article class="card">
-            <h3>2. Настройка и запуск</h3>
-            <p>Подключаем рабочий контур. Для лицензии ориентируемся на ваш чек-лист self-hosted.</p>
-          </article>
-          <article class="card">
-            <h3>3. Проверка сценариев</h3>
-            <p>Проверяем каталог, карточки, поиск, заявки и административные операции.</p>
-          </article>
-          <article class="card">
-            <h3>4. Дальнейшая работа</h3>
-            <p>Managed: поддержка по регламенту. License: доработки и сопровождение как отдельные работы.</p>
-          </article>
+        <h2 class="section-title">Как выглядит</h2>
+        <p class="section-subtitle">Пользовательская часть и панель администратора — 6 экранов.</p>
+        <div class="screen-grid">
+          <div class="screen-tile">Пользователь: каталог</div>
+          <div class="screen-tile">Пользователь: карточка</div>
+          <div class="screen-tile">Пользователь: избранное</div>
+          <div class="screen-tile">Админ: список объектов</div>
+          <div class="screen-tile">Админ: редактор объекта</div>
+          <div class="screen-tile">Админ: статусы/рассылки</div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title">Политика поддержки</h2>
-        <div class="grid grid-2">
-          <article class="card">
-            <h3>Managed (Аренда)</h3>
-            <ul>
-              <li>Включены бэкапы, инциденты, обновления, bugfix.</li>
-              <li>Поддержка: Пн–Пт, 12:00–18:00 MSK.</li>
-              <li>Канал связи: Telegram.</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>License (Лицензия)</h3>
-            <ul>
-              <li>Self-hosted на вашей инфраструктуре.</li>
-              <li>Ориентир запуска: 7–14 дней при выполнении чек-листа. Если чек-лист не соблюдён — срок может сдвигаться.</li>
-              <li>Установка и обновления — платные работы.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="addons">
-      <div class="container">
-        <h2 class="section-title">Дополнительные модули и работы</h2>
-        <p class="section-subtitle text-limited">Сначала группированный обзор, ниже — полный прайс с кодами A1–F19.</p>
-        <div class="grid grid-3">
-          <article class="card group-card">
-            <h3>A — Инфраструктура и запуск</h3>
-            <ul class="group-list">
-              <li><span><span class="group-code">A1</span> Install license turnkey (bot + Postgres + env)</span><span>15 000 ₽</span></li>
-              <li><span><span class="group-code">A2</span> Move to new server</span><span>12 000 ₽</span></li>
-              <li><span><span class="group-code">A3</span> Setup backups</span><span>8 000 ₽</span></li>
-              <li><span><span class="group-code">A4</span> Monitoring/alerts</span><span>6 000 ₽</span></li>
-            </ul>
-          </article>
-          <article class="card group-card">
-            <h3>B/C — Интерфейс и продуктовые блоки</h3>
-            <ul class="group-list">
-              <li><span><span class="group-code">B5</span> Visual edits Small (≤2h)</span><span>6 000 ₽</span></li>
-              <li><span><span class="group-code">B6</span> Visual edits Medium (≤5h)</span><span>15 000 ₽</span></li>
-              <li><span><span class="group-code">B7</span> Images module</span><span>12 000 ₽</span></li>
-              <li><span><span class="group-code">C8</span> Collections module</span><span>15 000 ₽</span></li>
-              <li><span><span class="group-code">C9</span> “Leave request” module (Max logic)</span><span>12 000 ₽</span></li>
-              <li><span><span class="group-code">C10</span> “Services” tab module</span><span>10 000 ₽</span></li>
-              <li><span><span class="group-code">C11</span> Currency switch module</span><span>10 000 ₽</span></li>
-              <li><span><span class="group-code">C12</span> Admin commission module</span><span>12 000 ₽</span></li>
-              <li><span><span class="group-code">C13</span> Mandatory subscription module</span><span>9 000 ₽</span></li>
-            </ul>
-          </article>
-          <article class="card group-card">
-            <h3>D/E/F — Поиск, локализация, поддержка</h3>
-            <ul class="group-list">
-              <li><span><span class="group-code">D14</span> Improved keyword search module</span><span>18 000 ₽</span></li>
-              <li><span><span class="group-code">D15</span> Photo optimization module</span><span>12 000 ₽</span></li>
-              <li><span><span class="group-code">E16</span> RU/EN localization module</span><span>35 000 ₽</span></li>
-              <li><span><span class="group-code">F17</span> Support pack 2h</span><span>7 000 ₽</span></li>
-              <li><span><span class="group-code">F18</span> Support pack 5h</span><span>16 000 ₽</span></li>
-              <li><span><span class="group-code">F19</span> Support pack 10h</span><span>30 000 ₽</span></li>
-            </ul>
-          </article>
-        </div>
-        <p class="small" style="margin-top: 16px;">
-          Для аренды багфиксы включены; пакеты поддержки — в первую очередь для лицензии и хотелок.
-        </p>
-
-        <div class="table-wrap" style="margin-top: 22px;">
-          <table class="addons-table" aria-label="Полный прайс дополнительных модулей">
-            <thead>
-              <tr>
-                <th>Код</th>
-                <th>Наименование</th>
-                <th>Цена</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>A1</td><td>Install license turnkey (bot + Postgres + env)</td><td>15 000 ₽</td></tr>
-              <tr><td>A2</td><td>Move to new server</td><td>12 000 ₽</td></tr>
-              <tr><td>A3</td><td>Setup backups</td><td>8 000 ₽</td></tr>
-              <tr><td>A4</td><td>Monitoring/alerts</td><td>6 000 ₽</td></tr>
-              <tr><td>B5</td><td>Visual edits Small (≤2h)</td><td>6 000 ₽</td></tr>
-              <tr><td>B6</td><td>Visual edits Medium (≤5h)</td><td>15 000 ₽</td></tr>
-              <tr><td>B7</td><td>Images module</td><td>12 000 ₽</td></tr>
-              <tr><td>C8</td><td>Collections module</td><td>15 000 ₽</td></tr>
-              <tr><td>C9</td><td>“Leave request” module (Max logic)</td><td>12 000 ₽</td></tr>
-              <tr><td>C10</td><td>“Services” tab module</td><td>10 000 ₽</td></tr>
-              <tr><td>C11</td><td>Currency switch module</td><td>10 000 ₽</td></tr>
-              <tr><td>C12</td><td>Admin commission module</td><td>12 000 ₽</td></tr>
-              <tr><td>C13</td><td>Mandatory subscription module</td><td>9 000 ₽</td></tr>
-              <tr><td>D14</td><td>Improved keyword search module</td><td>18 000 ₽</td></tr>
-              <tr><td>D15</td><td>Photo optimization module</td><td>12 000 ₽</td></tr>
-              <tr><td>E16</td><td>RU/EN localization module</td><td>35 000 ₽</td></tr>
-              <tr><td>F17</td><td>Support pack 2h</td><td>7 000 ₽</td></tr>
-              <tr><td>F18</td><td>Support pack 5h</td><td>16 000 ₽</td></tr>
-              <tr><td>F19</td><td>Support pack 10h</td><td>30 000 ₽</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
+    <section class="section" id="reviews">
       <div class="container">
         <h2 class="section-title">Отзывы</h2>
-        <p class="section-subtitle">Блок для публикации подтверждённых публичных отзывов клиентов.</p>
-        <div class="card">Плейсхолдер: отзывы будут добавлены после получения подтверждённой публичной обратной связи.</div>
+        <div class="slider">
+          <div class="slider-card" id="review-slide" aria-live="polite">
+            Изображение отзыва (плейсхолдер) 1/6
+          </div>
+          <div class="slider-controls">
+            <span id="review-counter" style="color: var(--muted);">1 из 6</span>
+            <div class="slider-nav">
+              <button class="icon-btn" id="review-prev" type="button" aria-label="Предыдущий отзыв">‹</button>
+              <button class="icon-btn" id="review-next" type="button" aria-label="Следующий отзыв">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <h2 class="section-title">Контакты</h2>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Telegram менеджера</h3>
+            <p>@ManagerNoble</p>
+            <div class="actions" style="margin-top: 12px;">
+              <a class="btn btn-primary js-manager-btn" href="https://t.me/ManagerNoble" target="_blank" rel="noopener">Открыть Telegram</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Оплата</h3>
+            <p>СБП/карта РФ (чек самозанятого) + крипта</p>
+          </article>
+          <article class="card">
+            <h3>Поддержка</h3>
+            <p>ПН–ПТ 12:00–18:00 МСК</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="section" id="faq">
       <div class="container">
         <h2 class="section-title">FAQ</h2>
-        <div class="grid">
-          <details><summary>1) Чем отличаются Managed и License?</summary><p>Managed — ежемесячная аренда с включённой поддержкой по регламенту. License — разовая покупка для self-hosted с платными работами по установке/обновлениям.</p></details>
-          <details><summary>2) В какой валюте расчёт?</summary><p>₽.</p></details>
-          <details><summary>3) Какие способы оплаты доступны?</summary><p>СБП/карта РФ (чек самозанятого) и crypto.</p></details>
-          <details><summary>4) Есть ли локализация?</summary><p>Базово лендинг и коммуникация — RU. Модуль RU/EN localization доступен как add-on E16.</p></details>
-          <details><summary>5) Можно ли начать в Таиланде и потом масштабироваться?</summary><p>Да, стартовый рынок — Таиланд (месяц 1), далее другие страны.</p></details>
-          <details><summary>6) Что включено в BASE?</summary><p>Showcase, 6 price category buttons, object card up to 10 photos + description, write manager, admin CRUD/statuses, user search.</p></details>
-          <details><summary>7) Что добавляет PRO?</summary><p>Favorites, broadcasts, optional forum/chat button.</p></details>
-          <details><summary>8) Что добавляет MAX?</summary><p>Cities, roles/admin grant, lead capture to manager DM + in-system, DB export, stats, curated collections.</p></details>
-          <details><summary>9) Какие сроки запуска по лицензии?</summary><p>Ориентир запуска: 7–14 дней при выполнении чек-листа. Если чек-лист не соблюдён — срок может сдвигаться.</p></details>
-          <details><summary>10) Есть ли обещание по лидам и конверсии?</summary><p>Мы не даём обещаний по лидам/конверсии. Можно оценивать качество по демо и сценариям.</p></details>
-          <details><summary>11) Можно ли заказать только модуль без перехода на другой тариф?</summary><p>Да, add-ons и отдельные работы доступны по фиксированному прайсу.</p></details>
-          <details><summary>12) Где получать поддержку по лицензии?</summary><p>Через Telegram, в рамках оплачиваемых пакетов F17/F18/F19 или отдельных работ.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="cta-panel">
-          <h2 class="section-title" style="margin-top: 0;">Готовы обсудить запуск?</h2>
-          <p class="section-subtitle text-limited" style="margin-bottom: 20px;">
-            Напишите в Telegram, чтобы получить конфигурацию под ваш формат работы и расчёт по тарифу + модулям.
-          </p>
-          <div class="actions" style="margin-top: 0;">
-            <a class="btn btn-primary js-telegram-link" href="#contact" aria-label="Связаться в Telegram">Связаться в Telegram</a>
-            <a class="btn btn-secondary" href="#pricing" aria-label="Перейти к тарифам">Смотреть тарифы</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="container">
-        <h2 class="section-title">Контакт</h2>
-        <div class="contact-box text-limited">
-          <p style="margin: 0;">Связь: Telegram — Not provided</p>
-          <div class="contact-field">Placeholder для будущей ссылки: https://t.me/your_account</div>
-        </div>
+        <details>
+          <summary>1) Чем отличается аренда от лицензии?</summary>
+          <p>Аренда — ежемесячный формат с включёнными обновлениями и поддержкой по регламенту. Лицензия — разовая покупка с работой на вашей инфраструктуре.</p>
+        </details>
+        <details>
+          <summary>2) Что входит в тарифы?</summary>
+          <p>Состав зависит от Base/Pro/Max. Полный список — в блоках «Тарифы» и «Сравнение тарифов».</p>
+        </details>
+        <details>
+          <summary>3) Что оплачивается отдельно?</summary>
+          <p>Для лицензии отдельно оплачиваются установка, обновления, модули и дополнительные услуги.</p>
+        </details>
+        <details>
+          <summary>4) Какие сроки запуска?</summary>
+          <p>Ориентир запуска: 7–14 дней при выполнении чек-листа. Если чек-лист не соблюдён — срок может сдвигаться.</p>
+        </details>
+        <details>
+          <summary>5) Как принимается оплата?</summary>
+          <p>СБП/карта РФ (чек самозанятого) + крипта.</p>
+        </details>
+        <details>
+          <summary>6) Можно ли посмотреть демо до старта?</summary>
+          <p>Да, кнопка «Посмотреть демо» доступна в ключевых блоках страницы.</p>
+        </details>
+        <details>
+          <summary>7) Можно подключать модули постепенно?</summary>
+          <p>Да, модули подключаются отдельно по мере необходимости.</p>
+        </details>
+        <details>
+          <summary>8) Когда доступна поддержка?</summary>
+          <p>ПН–ПТ 12:00–18:00 МСК.</p>
+        </details>
+        <details>
+          <summary>9) Делаете перенос и бэкапы?</summary>
+          <p>Да, это отдельные услуги по фиксированной цене.</p>
+        </details>
+        <details>
+          <summary>10) Можно ли доработать интерфейс под бренд?</summary>
+          <p>Да, доступны пакеты визуальных правок.</p>
+        </details>
+        <details>
+          <summary>11) Есть публичные кейсы с результатами?</summary>
+          <p>Публикации зависят от разрешения клиентов. Уточняется при обсуждении.</p>
+        </details>
+        <details>
+          <summary>12) Как выбрать между Base/Pro/Max?</summary>
+          <p>Покажем демо и подскажем конфигурацию под ваш сценарий.</p>
+        </details>
       </div>
     </section>
   </main>
 
+
+
   <footer>
     <div class="container">
-      <div>Витрина недвижимости · Telegram bot product</div>
+      <div>Domus</div>
       <div style="margin-top: 8px;">
-        Платежи: СБП/карта РФ (чек самозанятого) + crypto · Контакт: Telegram · Язык: RU.
+        Оплата: СБП/карта РФ (чек самозанятого) + крипта · Поддержка: ПН–ПТ 12:00–18:00 МСК
       </div>
     </div>
   </footer>
 
   <script>
-    const TELEGRAM_URL = "";
+    const TELEGRAM_MANAGER_URL = "https://t.me/ManagerNoble";
+    const DEMO_URL = "";
 
-    const plans = {
-      managed: { base: "12 000 ₽", pro: "18 000 ₽", max: "28 000 ₽", note: "в месяц" },
-      license: { base: "70 000 ₽", pro: "110 000 ₽", max: "160 000 ₽", note: "one-time" }
+    const pricing = {
+      rent: { base: "12 000 ₽", pro: "18 000 ₽", max: "28 000 ₽", note: "в месяц" },
+      license: { base: "70 000 ₽", pro: "110 000 ₽", max: "160 000 ₽", note: "разово" }
     };
 
-    const buttons = document.querySelectorAll(".switch-btn");
-    const priceEls = {
+    const toggleButtons = document.querySelectorAll(".toggle-btn");
+    const planPriceNodes = {
       base: document.querySelector('[data-plan="base"]'),
       pro: document.querySelector('[data-plan="pro"]'),
       max: document.querySelector('[data-plan="max"]')
     };
-    const noteEls = document.querySelectorAll("[data-note]");
-    const telegramLinks = document.querySelectorAll(".js-telegram-link");
-    const contactSection = document.getElementById("contact");
+    const planNoteNodes = document.querySelectorAll("[data-note]");
+    const demoButtons = document.querySelectorAll(".js-demo-btn");
+    const managerLinks = document.querySelectorAll(".js-manager-btn");
+    const accordionButtons = document.querySelectorAll(".accordion-trigger");
 
-    buttons.forEach((button) => {
+    toggleButtons.forEach((button) => {
       button.addEventListener("click", () => {
         const mode = button.dataset.mode;
-        buttons.forEach((item) => {
-          const isActive = item === button;
-          item.classList.toggle("active", isActive);
-          item.setAttribute("aria-selected", isActive ? "true" : "false");
+        toggleButtons.forEach((node) => {
+          const isSelected = node === button;
+          node.classList.toggle("active", isSelected);
+          node.setAttribute("aria-selected", isSelected ? "true" : "false");
         });
-        priceEls.base.textContent = plans[mode].base;
-        priceEls.pro.textContent = plans[mode].pro;
-        priceEls.max.textContent = plans[mode].max;
-        noteEls.forEach((item) => {
-          item.textContent = plans[mode].note;
+        planPriceNodes.base.textContent = pricing[mode].base;
+        planPriceNodes.pro.textContent = pricing[mode].pro;
+        planPriceNodes.max.textContent = pricing[mode].max;
+        planNoteNodes.forEach((node) => {
+          node.textContent = pricing[mode].note;
         });
       });
     });
 
-    telegramLinks.forEach((link) => {
-      if (TELEGRAM_URL.trim()) {
-        link.setAttribute("href", TELEGRAM_URL);
-        link.setAttribute("target", "_blank");
-        link.setAttribute("rel", "noopener");
-      } else {
-        link.setAttribute("href", "#contact");
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
-          contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      }
+    managerLinks.forEach((link) => {
+      link.setAttribute("href", TELEGRAM_MANAGER_URL);
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener");
+    });
+
+    demoButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const demoTarget = DEMO_URL.trim() ? DEMO_URL : TELEGRAM_MANAGER_URL;
+        window.open(demoTarget, "_blank", "noopener");
+      });
+    });
+
+    accordionButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const isOpen = button.getAttribute("aria-expanded") === "true";
+        const contentId = button.getAttribute("aria-controls");
+        const content = document.getElementById(contentId);
+        button.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        if (isOpen) {
+          content.style.maxHeight = "0px";
+        } else {
+          content.style.maxHeight = content.scrollHeight + "px";
+        }
+      });
+    });
+
+    const reviewPlaceholders = [
+      "Изображение отзыва (плейсхолдер) 1/6",
+      "Изображение отзыва (плейсхолдер) 2/6",
+      "Изображение отзыва (плейсхолдер) 3/6",
+      "Изображение отзыва (плейсхолдер) 4/6",
+      "Изображение отзыва (плейсхолдер) 5/6",
+      "Изображение отзыва (плейсхолдер) 6/6"
+    ];
+
+    let reviewIndex = 0;
+    const reviewSlide = document.getElementById("review-slide");
+    const reviewCounter = document.getElementById("review-counter");
+    const reviewPrev = document.getElementById("review-prev");
+    const reviewNext = document.getElementById("review-next");
+
+    const updateReview = () => {
+      reviewSlide.textContent = reviewPlaceholders[reviewIndex];
+      reviewCounter.textContent = `${reviewIndex + 1} из ${reviewPlaceholders.length}`;
+    };
+
+    reviewPrev.addEventListener("click", () => {
+      reviewIndex = (reviewIndex - 1 + reviewPlaceholders.length) % reviewPlaceholders.length;
+      updateReview();
+    });
+
+    reviewNext.addEventListener("click", () => {
+      reviewIndex = (reviewIndex + 1) % reviewPlaceholders.length;
+      updateReview();
     });
   </script>
 </body>
 </html>
+
