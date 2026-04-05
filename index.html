@@ -132,25 +132,6 @@
       padding: clamp(24px, 4.2vw, 52px);
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid #bfdbfe;
-      background: var(--soft-primary);
-      color: var(--primary);
-      border-radius: 999px;
-      font-size: 13px;
-      padding: 8px 12px;
-    }
-
-    .hero-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-    }
-
     h1 {
       margin: 14px 0 10px;
       max-width: 940px;
@@ -261,17 +242,26 @@
       padding: 22px;
     }
 
-    .toggle {
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .toggle,
+    .period-switch {
       display: inline-flex;
       gap: 4px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--bg);
       padding: 4px;
-      margin-bottom: 16px;
     }
 
-    .toggle-btn {
+    .toggle-btn,
+    .period-btn {
       border: 0;
       border-radius: 8px;
       background: transparent;
@@ -282,7 +272,8 @@
       transition: 0.2s ease;
     }
 
-    .toggle-btn.active {
+    .toggle-btn.active,
+    .period-btn.active {
       background: var(--soft-primary);
       color: var(--text);
       border: 1px solid #bfdbfe;
@@ -359,8 +350,28 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
+      gap: 6px;
       flex-shrink: 0;
+      min-width: 110px;
+    }
+
+    .plan-discount-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      min-height: 28px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .plan-discount-badge.is-hidden {
+      visibility: hidden;
     }
 
     .old-price {
@@ -368,6 +379,11 @@
       color: #94a3b8;
       text-decoration: line-through;
       line-height: 1;
+      min-height: 18px;
+    }
+
+    .old-price.is-hidden {
+      visibility: hidden;
     }
 
     .price {
@@ -500,74 +516,6 @@
       padding: clamp(22px, 4vw, 38px);
     }
 
-    .screen-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .screen-tile {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: linear-gradient(180deg, #ffffff, #f9fbff);
-      min-height: 160px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--muted);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .slider {
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-      padding: 18px;
-    }
-
-    .slider-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface);
-      min-height: 260px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--muted);
-      padding: 20px;
-    }
-
-    .slider-controls {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .slider-nav { display: flex; gap: 10px; }
-
-    .icon-btn {
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 18px;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .icon-btn:hover {
-      background: var(--bg);
-      border-color: #cbd5e1;
-    }
-
     details {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -645,31 +593,12 @@
       color: var(--primary);
     }
 
-    @media (max-width: 640px) {
-      .site-footer {
-        padding: 24px 0 30px;
-      }
-
-      .footer-docs {
-        flex-direction: column;
-      }
-
-      .footer-doc-btn {
-        width: 100%;
-      }
-    }
-
-
-
-
-
     @media (max-width: 980px) {
       .menu { display: none; }
       .grid-6,
       .grid-3,
       .grid-2,
-      .plans,
-      .screen-grid { grid-template-columns: 1fr; }
+      .plans { grid-template-columns: 1fr; }
       .rows { grid-template-columns: 1fr; }
       .rows-head { display: none; }
       .cell { border-top: 0; padding: 6px 0; }
@@ -679,10 +608,29 @@
         border-top: 1px solid var(--border);
       }
       .cell-price { text-align: left; margin-bottom: 8px; }
+
+      .toggle-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .toggle,
+      .period-switch {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toggle-btn,
+      .period-btn {
+        flex: 1 1 0;
+      }
     }
 
     @media (max-width: 640px) {
       .section { padding: 56px 0; }
+      .site-footer { padding: 24px 0 30px; }
+      .footer-docs { flex-direction: column; }
+      .footer-doc-btn { width: 100%; }
     }
   </style>
 </head>
@@ -801,7 +749,6 @@
       <div class="container">
         <h2 class="section-title">Аренда или лицензия - что выбрать</h2>
         <p class="section-subtitle">Два формата под разный сценарий. Один - для быстрого старта, второй - для полного контроля.</p>
-    
         <div class="grid grid-2">
           <article class="card">
             <h3>Аренда</h3>
@@ -809,7 +756,6 @@
             <div style="height: 10px;"></div>
             <p>Хостинг, обновления и базовая поддержка уже включены. Вы просто запускаете сервис и работаете.</p>
           </article>
-    
           <article class="card">
             <h3>Лицензия</h3>
             <p><strong>Подходит, если нужен свой код, своя инфраструктура и больше контроля.</strong></p>
@@ -824,11 +770,22 @@
       <div class="container">
         <h2 class="section-title">Сколько стоит Domus</h2>
         <p class="section-subtitle">Тарифы отличаются набором функций и модулей. Формат - аренда или лицензия.</p>
+
         <div class="pricing-shell">
-          <div class="toggle" role="tablist" aria-label="Формат оплаты">
-            <button class="toggle-btn active" data-mode="rent" role="tab" aria-selected="true">Аренда</button>
-            <button class="toggle-btn" data-mode="license" role="tab" aria-selected="false">Лицензия</button>
+          <div class="toggle-row">
+            <div class="toggle" role="tablist" aria-label="Формат оплаты">
+              <button class="toggle-btn active" data-mode="rent" role="tab" aria-selected="true">Аренда</button>
+              <button class="toggle-btn" data-mode="license" role="tab" aria-selected="false">Лицензия</button>
+            </div>
+
+            <div class="period-switch" id="period-switch" aria-label="Пакеты аренды">
+              <button class="period-btn active" data-period="1" type="button">1 мес</button>
+              <button class="period-btn" data-period="3" type="button">3 мес</button>
+              <button class="period-btn" data-period="6" type="button">6 мес</button>
+              <button class="period-btn" data-period="12" type="button">12 мес</button>
+            </div>
           </div>
+
           <div class="plans">
             <article class="plan">
               <div class="plan-header">
@@ -836,14 +793,15 @@
                   <div class="plan-badge-slot"></div>
                   <h3 class="plan-name">Base</h3>
                 </div>
-          
+
                 <div class="price-stack">
-                  <div class="old-price" data-old-plan="base">129 $</div>
+                  <div class="plan-discount-badge is-hidden" data-discount-badge="base">-0%</div>
+                  <div class="old-price is-hidden" data-old-plan="base">0 $</div>
                   <div class="price" data-plan="base">105 $</div>
-                  <div class="price-note" data-note>в месяц</div>
+                  <div class="price-note" data-note="base">в месяц</div>
                 </div>
               </div>
-          
+
               <ul>
                 <li>Витрина объектов</li>
                 <li>Кнопки с ценовыми категориями</li>
@@ -851,12 +809,12 @@
                 <li>Кнопка "написать менеджеру" в карточке объявления</li>
                 <li>Панель управления объявлениями: создание, редактирование, удаление, статусы</li>
               </ul>
-          
+
               <div class="plan-cta-wrap">
                 <a class="btn btn-primary" href="#cta">Оформить Base</a>
               </div>
             </article>
-          
+
             <article class="plan">
               <div class="plan-header">
                 <div class="plan-title-wrap">
@@ -868,14 +826,15 @@
                   </div>
                   <h3 class="plan-name">Pro</h3>
                 </div>
-          
+
                 <div class="price-stack">
-                  <div class="old-price" data-old-plan="pro">189 $</div>
+                  <div class="plan-discount-badge is-hidden" data-discount-badge="pro">-0%</div>
+                  <div class="old-price is-hidden" data-old-plan="pro">0 $</div>
                   <div class="price" data-plan="pro">155 $</div>
-                  <div class="price-note" data-note>в месяц</div>
+                  <div class="price-note" data-note="pro">в месяц</div>
                 </div>
               </div>
-          
+
               <ul>
                 <li>Всё из Base</li>
                 <li>Вкладка "избранное" для пользователя</li>
@@ -883,26 +842,27 @@
                 <li>Рассылки пользователям через админ-панель</li>
                 <li>Ссылка на канал или чат</li>
               </ul>
-          
+
               <div class="plan-cta-wrap">
                 <a class="btn btn-primary" href="#cta">Оформить Pro</a>
               </div>
             </article>
-          
+
             <article class="plan">
               <div class="plan-header">
                 <div class="plan-title-wrap">
                   <div class="plan-badge-slot"></div>
                   <h3 class="plan-name">Max</h3>
                 </div>
-          
+
                 <div class="price-stack">
-                  <div class="old-price" data-old-plan="max">239 $</div>
+                  <div class="plan-discount-badge is-hidden" data-discount-badge="max">-0%</div>
+                  <div class="old-price is-hidden" data-old-plan="max">0 $</div>
                   <div class="price" data-plan="max">195 $</div>
-                  <div class="price-note" data-note>в месяц</div>
+                  <div class="price-note" data-note="max">в месяц</div>
                 </div>
               </div>
-          
+
               <ul>
                 <li>Всё из Pro</li>
                 <li>Города</li>
@@ -911,7 +871,7 @@
                 <li>Обязательная подписка на чат/канал</li>
                 <li>Статистика</li>
               </ul>
-          
+
               <div class="plan-cta-wrap">
                 <a class="btn btn-primary" href="#cta">Оформить Max</a>
               </div>
@@ -920,7 +880,6 @@
         </div>
       </div>
     </section>
-
 
     <section class="section" id="launch">
       <div class="container">
@@ -1064,6 +1023,7 @@
             </div>
           </div>
         </div>
+
         <div class="accordion">
           <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="modules-content" id="modules-trigger">
             <span>Список модулей</span>
@@ -1230,25 +1190,16 @@
     </section>
   </main>
 
-
-
   <footer class="site-footer">
     <div class="container">
       <div class="footer-docs">
-        <a class="footer-doc-btn" href="domus-terms.pdf" target="_blank" rel="noopener">
-          Условия работы
-        </a>
-        <a class="footer-doc-btn" href="domus-privacy-policy.pdf" target="_blank" rel="noopener">
-          Политика обработки персональных данных
-        </a>
-        <a class="footer-doc-btn" href="domus-consent-personal-data.pdf" target="_blank" rel="noopener">
-          Согласие на обработку персональных данных
-        </a>
+        <a class="footer-doc-btn" href="domus-terms.pdf" target="_blank" rel="noopener">Условия работы</a>
+        <a class="footer-doc-btn" href="domus-privacy-policy.pdf" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+        <a class="footer-doc-btn" href="domus-consent-personal-data.pdf" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
       </div>
-  
+
       <div class="footer-bottom">
         <div class="footer-brand">Domus</div>
-  
         <div class="footer-meta">
           <span>Исполнитель: Ташлинский Илья Алексеевич</span>
           <span>Статус: самозанятый</span>
@@ -1261,8 +1212,6 @@
     </div>
   </footer>
 
-
-
   <script>
     const TELEGRAM_DEMO_URL = "https://t.me/Domus_Robot";
     const TELEGRAM_MANAGER_URL = "https://t.me/ManagerDomus";
@@ -1270,61 +1219,136 @@
 
     const pricing = {
       rent: {
-        base: "105 $",
-        pro: "155 $",
-        max: "195 $",
-        oldBase: "129 $",
-        oldPro: "189 $",
-        oldMax: "239 $",
-        note: "в месяц"
+        monthly: {
+          base: 105,
+          pro: 155,
+          max: 195
+        },
+        discounts: {
+          1: 0,
+          3: 5,
+          6: 12,
+          12: 20
+        }
       },
       license: {
-        base: "799 $",
-        pro: "1 299 $",
-        max: "1 799 $",
-        oldBase: "999 $",
-        oldPro: "1 599 $",
-        oldMax: "2 199 $",
-        note: "разово"
+        base: 799,
+        pro: 1299,
+        max: 1799
       }
     };
 
     const toggleButtons = document.querySelectorAll(".toggle-btn");
+    const periodButtons = document.querySelectorAll(".period-btn");
+    const periodSwitch = document.getElementById("period-switch");
+
     const planPriceNodes = {
       base: document.querySelector('[data-plan="base"]'),
       pro: document.querySelector('[data-plan="pro"]'),
       max: document.querySelector('[data-plan="max"]')
     };
+
     const oldPlanPriceNodes = {
       base: document.querySelector('[data-old-plan="base"]'),
       pro: document.querySelector('[data-old-plan="pro"]'),
       max: document.querySelector('[data-old-plan="max"]')
     };
-    const planNoteNodes = document.querySelectorAll("[data-note]");
+
+    const discountBadgeNodes = {
+      base: document.querySelector('[data-discount-badge="base"]'),
+      pro: document.querySelector('[data-discount-badge="pro"]'),
+      max: document.querySelector('[data-discount-badge="max"]')
+    };
+
+    const planNoteNodes = {
+      base: document.querySelector('[data-note="base"]'),
+      pro: document.querySelector('[data-note="pro"]'),
+      max: document.querySelector('[data-note="max"]')
+    };
+
     const demoButtons = document.querySelectorAll(".js-demo-btn");
     const managerLinks = document.querySelectorAll(".js-manager-btn");
     const accordionButtons = document.querySelectorAll(".accordion-trigger");
 
+    let currentMode = "rent";
+    let currentPeriod = 1;
+
+    function formatMoney(value) {
+      return `${new Intl.NumberFormat("ru-RU").format(value)} $`;
+    }
+
+    function setPeriodButtonsState(period) {
+      periodButtons.forEach((button) => {
+        const isSelected = Number(button.dataset.period) === period;
+        button.classList.toggle("active", isSelected);
+      });
+    }
+
+    function setModeButtonsState(mode) {
+      toggleButtons.forEach((button) => {
+        const isSelected = button.dataset.mode === mode;
+        button.classList.toggle("active", isSelected);
+        button.setAttribute("aria-selected", isSelected ? "true" : "false");
+      });
+    }
+
+    function updatePricing() {
+      if (currentMode === "rent") {
+        periodSwitch.style.display = "inline-flex";
+
+        const discount = pricing.rent.discounts[currentPeriod] || 0;
+
+        ["base", "pro", "max"].forEach((plan) => {
+          const monthlyPrice = pricing.rent.monthly[plan];
+          const fullPrice = monthlyPrice * currentPeriod;
+          const discountedPrice = Math.round(fullPrice * (1 - discount / 100));
+
+          planPriceNodes[plan].textContent = formatMoney(discountedPrice);
+          planNoteNodes[plan].textContent = currentPeriod === 1 ? "в месяц" : `за ${currentPeriod} мес.`;
+
+          if (currentPeriod === 1) {
+            oldPlanPriceNodes[plan].textContent = "";
+            oldPlanPriceNodes[plan].classList.add("is-hidden");
+
+            discountBadgeNodes[plan].textContent = "";
+            discountBadgeNodes[plan].classList.add("is-hidden");
+          } else {
+            oldPlanPriceNodes[plan].textContent = formatMoney(fullPrice);
+            oldPlanPriceNodes[plan].classList.remove("is-hidden");
+
+            discountBadgeNodes[plan].textContent = `-${discount}%`;
+            discountBadgeNodes[plan].classList.remove("is-hidden");
+          }
+        });
+      } else {
+        periodSwitch.style.display = "none";
+
+        ["base", "pro", "max"].forEach((plan) => {
+          planPriceNodes[plan].textContent = formatMoney(pricing.license[plan]);
+          planNoteNodes[plan].textContent = "разово";
+
+          oldPlanPriceNodes[plan].textContent = "";
+          oldPlanPriceNodes[plan].classList.add("is-hidden");
+
+          discountBadgeNodes[plan].textContent = "";
+          discountBadgeNodes[plan].classList.add("is-hidden");
+        });
+      }
+    }
+
     toggleButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        const mode = button.dataset.mode;
-        toggleButtons.forEach((node) => {
-          const isSelected = node === button;
-          node.classList.toggle("active", isSelected);
-          node.setAttribute("aria-selected", isSelected ? "true" : "false");
-        });
+        currentMode = button.dataset.mode;
+        setModeButtonsState(currentMode);
+        updatePricing();
+      });
+    });
 
-        planPriceNodes.base.textContent = pricing[mode].base;
-        planPriceNodes.pro.textContent = pricing[mode].pro;
-        planPriceNodes.max.textContent = pricing[mode].max;
-
-        oldPlanPriceNodes.base.textContent = pricing[mode].oldBase;
-        oldPlanPriceNodes.pro.textContent = pricing[mode].oldPro;
-        oldPlanPriceNodes.max.textContent = pricing[mode].oldMax;
-
-        planNoteNodes.forEach((node) => {
-          node.textContent = pricing[mode].note;
-        });
+    periodButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        currentPeriod = Number(button.dataset.period);
+        setPeriodButtonsState(currentPeriod);
+        updatePricing();
       });
     });
 
@@ -1346,7 +1370,9 @@
         const isOpen = button.getAttribute("aria-expanded") === "true";
         const contentId = button.getAttribute("aria-controls");
         const content = document.getElementById(contentId);
+
         button.setAttribute("aria-expanded", isOpen ? "false" : "true");
+
         if (isOpen) {
           content.style.maxHeight = "0px";
         } else {
@@ -1354,7 +1380,10 @@
         }
       });
     });
-  </script> 
+
+    setModeButtonsState(currentMode);
+    setPeriodButtonsState(currentPeriod);
+    updatePricing();
+  </script>
 </body>
 </html>
-
